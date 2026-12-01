@@ -25,6 +25,8 @@ cells = [
     md("install-header", "## 1 — Install build-side dependencies"),
     code("install-deps", """
     import subprocess, sys
+    subprocess.check_call(["apt-get", "update", "-qq"])
+    subprocess.check_call(["apt-get", "install", "-y", "-qq", "unar"])
     subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "cadquery>=2.5", "trimesh>=4.5", "usd-core>=25.5", "PyYAML>=6", "requests>=2.32", "jsonschema>=4.23"])
     from pathlib import Path
     import hashlib, json, os, shutil, time, zipfile, yaml, requests
@@ -59,6 +61,13 @@ cells = [
         path = ROOT / "input" / Path(name).name
         path.write_bytes(payload)
         print(path.name, path.stat().st_size)
+        if path.suffix.lower() == ".rar":
+            extract_dir = ROOT / "input" / path.stem
+            extract_dir.mkdir(exist_ok=True)
+            subprocess.check_call(["unar", "-quiet", "-output-directory", str(extract_dir), str(path)])
+            print("Extracted", path.name, "to", extract_dir)
+    urdfs = sorted((ROOT / "input").rglob("*.urdf"))
+    print("URDF files:", [str(p.relative_to(ROOT)) for p in urdfs])
     """),
     md("convert-header", "## 4 — Tessellate STEP and emit static USD + GLB"),
     code("convert", """
