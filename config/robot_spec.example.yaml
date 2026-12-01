@@ -1,0 +1,32 @@
+schema_version: 1
+robot_name: plant_crawler
+base:
+  type: differential
+  base_link: base_link
+  odom_frame: odom
+  map_frame: map
+  left_command_joints: [left_track_joint]
+  right_command_joints: [right_track_joint]
+  wheel_separation_m: null       # REQUIRED: effective track-center separation
+  wheel_radius_m: null           # REQUIRED: effective drive radius
+  max_linear_velocity_mps: null
+  max_angular_velocity_rps: null
+manipulator:
+  planning_group: manipulator
+  base_link: arm_base_link
+  tip_link: tool0
+  joints: []                     # ordered actuated joint names
+  gripper_group: gripper
+  gripper_joints: []
+sensors:
+  lidar_frame: lidar_link
+  lidar_topic: /scan
+  rgb_frame: camera_color_optical_frame
+  rgb_topic: /camera/color/image_raw
+  depth_frame: camera_depth_optical_frame
+  depth_topic: /camera/depth/image_raw
+safety:
+  e_stop_topic: /safety/e_stop_clear
+  protective_stop_topic: /safety/protective_stop_clear
+  require_both_clear: true
+

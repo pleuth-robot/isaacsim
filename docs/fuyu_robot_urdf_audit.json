@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "source": "assets/source/URDF Files/Fuyu Robot (Main Assembly)/urdf/Fuyu Robot (Main Assembly).urdf",
+  "robot_name": "Fuyu Robot (Main Assembly)",
+  "summary": {
+    "links": 29,
+    "joints": 28,
+    "meshes": 29,
+    "errors": 11,
+    "warnings": 1,
+    "ready_for_motion": false
+  },
+  "findings": [
+    {
+      "severity": "error",
+      "code": "invalid_link_names",
+      "message": "Link names are not ROS-safe identifiers",
+      "evidence": {
+        "names": [
+          "Gantry Mechanism Base",
+          "Horizontal Actuator",
+          "Linear Actuater",
+          "Verticle Actutator"
+        ]
+      }
+    },
+    {
+      "severity": "error",
+      "code": "duplicate_joint_names",
+      "message": "Duplicate joint names make the URDF ambiguous",
+      "evidence": {
+        "names": [
+          "Fifth_Revolute",
+          "First_Revolute",
+          "Fourth_Revolute",
+          "Second_Revolute",
+          "Sixth_Revolute",
+          "Third_Revolute"
+        ]
+      }
+    },
+    {
+      "severity": "error",
+      "code": "invalid_joint_names",
+      "message": "Joint names are not ROS-safe identifiers",
+      "evidence": {
+        "names": [
+          "Fixed Horizontal ",
+          "Vertical Actuator",
+          "Wheel Revolutions",
+          "X-Horizontal Actuator",
+          "Y_Linear Actuater"
+        ]
+      }
+    },
+    {
+      "severity": "error",
+      "code": "non_operational_joint_limit",
+      "message": "Joint Y_Linear Actuater cannot be controlled",
+      "evidence": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "effort": 0.0,
+        "velocity": 0.0
+      }
+    },
+    {
+      "severity": "error",
+      "code": "non_operational_joint_limit",
+      "message": "Joint Vertical Actuator cannot be controlled",
+      "evidence": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "effort": 0.0,
+        "velocity": 0.0
+      }
+    },
+    {
+      "severity": "error",
+      "code": "non_operational_joint_limit",
+      "message": "Joint X-Horizontal Actuator cannot be controlled",
+      "evidence": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "effort": 0.0,
+        "velocity": 0.0
+      }
+    },
+    {
+      "severity": "error",
+      "code": "non_operational_continuous_joint",
+      "message": "Joint Wheel Revolutions lacks positive effort/velocity limits",
+      "evidence": {}
+    },
+    {
+      "severity": "error",
+      "code": "motion_exported_fixed",
+      "message": "Likely actuated joints were exported as fixed",
+      "evidence": {
+        "joints": [
+          "First_Revolute",
+          "Kinova_Second_Revolute",
+          "Third_Revolute",
+          "Fourth_Revolute",
+          "Fifth_Revolute",
+          "Sixth_Revolute",
+          "First_Revolute",
+          "Second_Revolute",
+          "Third_Revolute",
+          "First_Revolute",
+          "Second_Revolute",
+          "Third_Revolute",
+          "Fourth_Revolute",
+          "Fifth_Revolute",
+          "Sixth_Revolute",
+          "First_Revolute",
+          "Second_Revolute",
+          "Second_Revolute",
+          "Third_Revolute",
+          "Fourth_Revolute",
+          "Fifth_Revolute"
+        ]
+      }
+    },
+    {
+      "severity": "error",
+      "code": "missing_ros2_control",
+      "message": "No ros2_control hardware and command/state interfaces are defined",
+      "evidence": {}
+    },
+    {
+      "severity": "warning",
+      "code": "missing_transmissions",
+      "message": "No transmissions are defined",
+      "evidence": {}
+    },
+    {
+      "severity": "error",
+      "code": "unsplittable_mobile_base",
+      "message": "Nav2 differential drive needs independent left/right command joints",
+      "evidence": {
+        "wheel_links": [
+          "Wheels"
+        ]
+      }
+    },
+    {
+      "severity": "error",
+      "code": "missing_sensor_frames",
+      "message": "No camera, lidar or IMU frames are defined",
+      "evidence": {}
+    }
+  ]
+}

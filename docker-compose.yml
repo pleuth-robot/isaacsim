@@ -1,0 +1,48 @@
+services:
+  isaac-sim:
+    image: ${ISAAC_SIM_IMAGE:-nvcr.io/nvidia/isaac-sim:6.2.0}
+    network_mode: host
+    runtime: nvidia
+    environment:
+      ACCEPT_EULA: ${ACCEPT_EULA:-Y}
+      PRIVACY_CONSENT: ${PRIVACY_CONSENT:-Y}
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-42}
+      RMW_IMPLEMENTATION: ${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}
+      ROBOT_USD: ${ROBOT_USD:-/workspace/assets/usd/plant_crawler.usd}
+      FACTORY_USD: ${FACTORY_USD:-/workspace/assets/usd/factory.usd}
+      HEADLESS: ${HEADLESS:-true}
+    volumes:
+      - ./:/workspace:rw
+      - isaac-cache-kit:/isaac-sim/kit/cache:rw
+      - isaac-cache-ov:/root/.cache/ov:rw
+    command: ["/isaac-sim/python.sh", "/workspace/isaac/run_factory.py"]
+    healthcheck:
+      test: ["CMD", "test", "-f", "/workspace/output/isaac-ready"]
+      interval: 10s
+      timeout: 3s
+      retries: 30
+
+  ros2:
+    build:
+      context: .
+      dockerfile: docker/ros2.Dockerfile
+    network_mode: host
+    ipc: host
+    environment:
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-42}
+      RMW_IMPLEMENTATION: ${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}
+      PLEUTH_TENANT: ${PLEUTH_TENANT:-demo}
+      PLEUTH_SITE: ${PLEUTH_SITE:-factory-01}
+      NATS_URL: ${NATS_URL:-nats://127.0.0.1:4222}
+    volumes:
+      - ./:/workspace:rw
+    working_dir: /workspace/ros2_ws
+    command: ["bash", "-lc", "source /opt/ros/jazzy/setup.bash && colcon build --symlink-install && source install/setup.bash && ros2 launch pleuth_crawler_bringup factory_sim.launch.py"]
+    depends_on:
+      isaac-sim:
+        condition: service_healthy
+
+volumes:
+  isaac-cache-kit:
+  isaac-cache-ov:
+
